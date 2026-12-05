@@ -1020,9 +1020,9 @@ async def end_game(game: Game, reason: str):
     game_manager.end_game(game.chat_id)
 
 async def main():
-    load_dotenv(override=True)  # Перезаписывать системные переменные
+    load_dotenv(override=False)  # Переменные окружения (секреты панели) важнее .env
     global bot
-    bot_token = os.getenv("BOT_TOKEN")
+    bot_token = (os.getenv("BOT_TOKEN") or "").strip()
     if not bot_token:
         print("BOT_TOKEN не найден!")
         return
